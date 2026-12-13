@@ -36,6 +36,16 @@ function parseRange(startStr: string | undefined, endStr: string | undefined): {
     return { start, end };
 }
 
+// Wikilinks keep the raw `[[target|alias]]` as DOM text so source offsets and
+// editing stay exact, but "unlink" must leave the rendered label behind.
+function wikiVisibleText(raw: string, target: string): string {
+    const inner = raw.startsWith('[[') && raw.endsWith(']]') ? raw.slice(2, -2) : raw;
+    const pipe = inner.indexOf('|');
+    const alias = pipe === -1 ? '' : inner.slice(pipe + 1);
+
+    return alias.trim() ? alias : target;
+}
+
 export function getLinkInfo(el: HTMLElement): IExtractedLinkInfo | null {
     const raw = el.dataset.raw;
     if (!raw)
@@ -46,7 +56,7 @@ export function getLinkInfo(el: HTMLElement): IExtractedLinkInfo | null {
     return {
         href: readHref(el),
         raw,
-        text: el.textContent ?? '',
+        text: wikiTarget !== undefined ? wikiVisibleText(raw, wikiTarget) : (el.textContent ?? ''),
         range: parseRange(el.dataset.start, el.dataset.end),
         ...(wikiTarget !== undefined ? { wikiTarget } : {}),
     };

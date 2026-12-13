@@ -778,10 +778,14 @@ watch(
 )
 
 // Engine links may have no usable href (#4356).
-const jumpClick = (linkInfo: { href?: string | null } | null) => {
+// Wikilinks additionally carry `wikiTarget`, which the main process resolves
+// against the document directory, so forward the whole linkInfo.
+const jumpClick = (linkInfo: { href?: string | null; wikiTarget?: string } | null) => {
   if (!linkInfo) return
-  const { href } = linkInfo
-  editorStore.FORMAT_LINK_CLICK({ data: { href: href ?? null }, dirname: window.DIRNAME })
+  editorStore.FORMAT_LINK_CLICK({
+    data: { ...linkInfo, href: linkInfo.href ?? null },
+    dirname: window.DIRNAME
+  })
 }
 
 interface ImagePathSuggestion {

@@ -15,12 +15,14 @@ import { getLinkInfo } from '../utils/getLinkInfo';
 //                                        intentionally *not* popover targets:
 //                                        nothing to jump to or unlink)
 //   - HTML `<a href=...>`          → a.mu-inline-rule.mu-raw-html
+//   - Obsidian `[[target|alias]]`  → span.mu-inline-rule.mu-link.mu-wiki-link
 //
 // For the markdown and reference-link variants we additionally require the
 // preceding sibling to be `.mu-hide` — i.e. the source-character markers
 // are hidden, which means the wrapper is rendered in *preview* mode
 // (cursor isn't editing inside the link), which keeps the
-// popover from flashing while the user types the URL.
+// popover from flashing while the user types the URL. Wikilinks keep the
+// markers inside the wrapper, so they check the first marker's class instead.
 //
 // Click suppression: PR-11b removed the `pointer-events: none` rule that
 // `inlineSyntax.css` used to set on link wrappers, because that rule
@@ -64,11 +66,14 @@ function isModifierClick(event: Event): boolean {
 }
 
 function isPopoverTarget(wrapper: HTMLElement): boolean {
-    // Wikilinks have no `[text](url)` source to edit or unlink and keep their
-    // destination inside the brackets, so the popover target heuristic below
-    // does not apply to them.
-    if (wrapper.classList.contains(CLASS_NAMES.MU_WIKI_LINK))
-        return false;
+    // Wikilinks keep their markers inside the wrapper rather than in a
+    // preceding sibling. Show the popover only while those markers are
+    // hidden, i.e. when the cursor is not editing the link source.
+    if (wrapper.classList.contains(CLASS_NAMES.MU_WIKI_LINK)) {
+        const marker = wrapper.querySelector(`.${CLASS_NAMES.MU_REMOVE}`);
+
+        return !!marker && marker.classList.contains(CLASS_NAMES.MU_HIDE);
+    }
 
     // Auto-detected links are follow-only (Cmd/Ctrl-click). The edit/unlink
     // popover doesn't apply — there is no `[text](url)` source to rewrite, and

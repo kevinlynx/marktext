@@ -72,6 +72,44 @@ describe('getLinkInfo — html_tag <a href=…>', () => {
     });
 });
 
+describe('getLinkInfo — Obsidian wikilink', () => {
+    it('uses the alias as text while keeping the raw source and range', () => {
+        const el = makeEl(
+            'span',
+            { start: '3', end: '17', raw: '[[Note|Alias]]', wikiTarget: 'Note' },
+            {},
+            { href: 'Note.md' },
+        );
+        const info = getLinkInfo(el);
+        expect(info).not.toBeNull();
+        expect(info!.href).toBe('Note.md');
+        expect(info!.raw).toBe('[[Note|Alias]]');
+        expect(info!.text).toBe('Alias');
+        expect(info!.wikiTarget).toBe('Note');
+        expect(info!.range).toEqual({ start: 3, end: 17 });
+    });
+
+    it('falls back to the target when there is no alias', () => {
+        const el = makeEl(
+            'span',
+            { start: '0', end: '10', raw: '[[Note#H]]', wikiTarget: 'Note#H' },
+            {},
+            { href: 'Note.md#H' },
+        );
+        expect(getLinkInfo(el)!.text).toBe('Note#H');
+    });
+
+    it('treats an empty alias as absent', () => {
+        const el = makeEl(
+            'span',
+            { start: '0', end: '8', raw: '[[Note|]]', wikiTarget: 'Note' },
+            {},
+            { href: 'Note.md' },
+        );
+        expect(getLinkInfo(el)!.text).toBe('Note');
+    });
+});
+
 describe('getLinkInfo — guards', () => {
     it('returns null when the element has no data-raw (not a recognized link rendering)', () => {
         const el = document.createElement('span');

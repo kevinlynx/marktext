@@ -33,7 +33,7 @@ afterEach(() => {
 
 interface ILinkToolsPayload {
     reference: HTMLElement;
-    linkInfo?: { href?: string; raw?: string };
+    linkInfo?: { href?: string; raw?: string; text?: string; wikiTarget?: string };
     type: 'preview' | 'edit';
 }
 
@@ -94,6 +94,59 @@ describe('linkMouseEvents — dispatches muya-link-tools on hover', () => {
         mouseover(link);
         expect(emits).toHaveLength(1);
         expect(emits[0].linkInfo?.href).toBe('https://example.com');
+    });
+
+    it('emits on mouseover of a wikilink wrapper in preview mode', () => {
+        const { muya, eventCenter, domNode } = makeMuya();
+        const emits = captureEmits(eventCenter);
+        attachLinkMouseHandlers(muya);
+
+        // Wikilinks keep `[[`, target, `|` and `]]` as marker spans inside the
+        // wrapper; hidden markers mean the source is not being edited.
+        const link = document.createElement('span');
+        link.classList.add('mu-inline-rule', 'mu-link', 'mu-wiki-link');
+        link.dataset.raw = '[[Note|Alias]]';
+        link.dataset.start = '0';
+        link.dataset.end = '14';
+        link.dataset.wikiTarget = 'Note';
+        (link as HTMLElement & { href: string }).href = 'Note.md';
+        for (const text of ['[[', 'Note', '|', ']]']) {
+            const marker = document.createElement('span');
+            marker.classList.add('mu-hide', 'mu-remove');
+            marker.textContent = text;
+            link.appendChild(marker);
+        }
+        const alias = document.createElement('span');
+        alias.textContent = 'Alias';
+        link.insertBefore(alias, link.lastElementChild);
+        domNode.appendChild(link);
+
+        mouseover(link);
+        expect(emits).toHaveLength(1);
+        expect(emits[0].reference).toBe(link);
+        expect(emits[0].linkInfo?.href).toBe('Note.md');
+        expect(emits[0].linkInfo?.text).toBe('Alias');
+        expect(emits[0].linkInfo?.wikiTarget).toBe('Note');
+    });
+
+    it('does NOT emit on mouseover of a wikilink whose markers are visible (edit mode)', () => {
+        const { muya, eventCenter, domNode } = makeMuya();
+        const emits = captureEmits(eventCenter);
+        attachLinkMouseHandlers(muya);
+
+        const link = document.createElement('span');
+        link.classList.add('mu-inline-rule', 'mu-link', 'mu-wiki-link');
+        link.dataset.raw = '[[Note]]';
+        link.dataset.wikiTarget = 'Note';
+        (link as HTMLElement & { href: string }).href = 'Note.md';
+        const marker = document.createElement('span');
+        marker.classList.add('mu-gray', 'mu-remove');
+        marker.textContent = '[[';
+        link.appendChild(marker);
+        domNode.appendChild(link);
+
+        mouseover(link);
+        expect(emits).toHaveLength(0);
     });
 
     it('emits on mouseover of an html_tag `<a class="mu-raw-html">` (no marker required)', () => {
