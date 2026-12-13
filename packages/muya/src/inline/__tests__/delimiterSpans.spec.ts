@@ -23,6 +23,7 @@ const OPTIONS = {
     texMathDoubleBackslash: false,
     highlightSyntax: false,
     inlineDiff: false,
+    wikiLinkSyntax: false,
 };
 
 function renderTokens(tokens: Token[]): string {

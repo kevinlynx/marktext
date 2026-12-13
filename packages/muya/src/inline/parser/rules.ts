@@ -98,6 +98,11 @@ export const inlineExtensionRules = {
 
 export type InlineExtensionRules = typeof inlineExtensionRules;
 
+// Obsidian wikilinks are matched outside `inlineRules`: the generic extension
+// matcher reads group 3 as the closing backslashes, while here it is the alias.
+// Only the first `|` separates the alias, so later pipes stay in the alias.
+export const WIKI_LINK_RULE = /^(\[\[)([^[\]\n|]+)(?:\|([^[\]\n]+))?\]\]/;
+
 // The two backslash math extensions and the option each rule answers to. The
 // double-backslash rules are listed first for intent only: the two openers are
 // mutually exclusive at a given position, `\\(` carrying a backslash where `\(`

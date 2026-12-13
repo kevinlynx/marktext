@@ -251,6 +251,10 @@ export const preferenceDefinitions: Record<string, PreferenceDefinition> = {
     "category": "markdown",
     "label": "preferences.markdown.extensions.highlightSyntax"
   },
+  "wikiLinkSyntax": {
+    "category": "markdown",
+    "label": "preferences.markdown.extensions.wikiLinkSyntax"
+  },
   "inlineDiff": {
     "category": "markdown",
     "label": "preferences.markdown.extensions.inlineDiff"

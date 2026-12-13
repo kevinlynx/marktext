@@ -332,6 +332,11 @@
     "type": "boolean",
     "default": false
   },
+  "wikiLinkSyntax": {
+    "description": "Markdown-Enable Obsidian-style [[note]] and [[note|alias]] wikilinks.",
+    "type": "boolean",
+    "default": true
+  },
   "inlineDiff": {
     "description": "Markdown-Enable the non-standard {+ … +} / [- … -] inline diff syntax.",
     "type": "boolean",

@@ -13,6 +13,9 @@ function leafTokenToPlainText(token: Token): string {
         case 'footnote_identifier':
             return token.content;
 
+        case 'wiki_link':
+            return token.alias || token.target;
+
         case 'emoji':
             return emojiDisplayText(token);
 

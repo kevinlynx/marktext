@@ -11,6 +11,7 @@ export interface IInlineFeatures {
     texMathDoubleBackslash: boolean;
     highlightSyntax: boolean;
     inlineDiff: boolean;
+    wikiLinkSyntax: boolean;
 }
 
 export interface IInlineParseOptions {

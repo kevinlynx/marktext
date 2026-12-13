@@ -64,6 +64,12 @@ function isModifierClick(event: Event): boolean {
 }
 
 function isPopoverTarget(wrapper: HTMLElement): boolean {
+    // Wikilinks have no `[text](url)` source to edit or unlink and keep their
+    // destination inside the brackets, so the popover target heuristic below
+    // does not apply to them.
+    if (wrapper.classList.contains(CLASS_NAMES.MU_WIKI_LINK))
+        return false;
+
     // Auto-detected links are follow-only (Cmd/Ctrl-click). The edit/unlink
     // popover doesn't apply — there is no `[text](url)` source to rewrite, and
     // the URL re-autolinks on the next render anyway.

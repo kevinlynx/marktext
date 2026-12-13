@@ -158,6 +158,23 @@ export function consumeChunk(state: ILexState, { rule, to }: IChunkMatch): void 
     state.pos = state.pos + to[0].length;
 }
 
+export function consumeWikiLink(state: ILexState, to: RegExpExecArray): void {
+    pushPending(state);
+    state.tokens.push({
+        type: 'wiki_link',
+        raw: to[0],
+        parent: state.tokens,
+        range: {
+            start: state.pos,
+            end: state.pos + to[0].length,
+        },
+        target: to[2],
+        alias: to[3] ?? '',
+    });
+    state.src = state.src.substring(to[0].length);
+    state.pos += to[0].length;
+}
+
 export function consumeSuperSubScript(state: ILexState, superSubTo: RegExpExecArray): void {
     pushPending(state);
     state.tokens.push({

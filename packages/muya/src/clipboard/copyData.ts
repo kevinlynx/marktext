@@ -54,12 +54,13 @@ function buildHtmlOptions(options: Muya['options']) {
         superSubScript,
         highlightSyntax,
         inlineDiff,
+        wikiLinkSyntax,
         multilineBlockquote,
         githubAlerts,
         fancyLists,
     } = options;
 
-    return { footnote, frontMatter, texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash, cjkEmphasis, superSubScript, highlightSyntax, inlineDiff, multilineBlockquote, githubAlerts, fancyLists };
+    return { footnote, frontMatter, texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash, cjkEmphasis, superSubScript, highlightSyntax, inlineDiff, wikiLinkSyntax, multilineBlockquote, githubAlerts, fancyLists };
 }
 
 // A single selected cell copies literal text; larger rectangles copy GFM table Markdown.

@@ -644,6 +644,7 @@
         "fancyLists": "Списки с буквами и римскими цифрами",
         "highlightSyntax": "Выделение (==текст==)",
         "inlineDiff": "Встроенный diff ({+ … +})",
+        "wikiLinkSyntax": "Вики-ссылки Obsidian ([[заметка]])",
         "multilineBlockquote": "Многострочная цитата (>>>)",
         "githubAlerts": "Включить оповещения GitHub",
         "frontmatterType": {

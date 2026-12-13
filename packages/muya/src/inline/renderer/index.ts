@@ -45,6 +45,7 @@ import strong from './strong';
 import superSubScript from './superSubScript';
 import tailHeader from './tailHeader';
 import text from './text';
+import wikiLink from './wikiLink';
 
 class Renderer {
     reading = false;
@@ -165,6 +166,8 @@ class Renderer {
                 return superSubScript.call(this, { ...opts, token });
             case 'footnote_identifier':
                 return footnoteIdentifier.call(this, { ...opts, token });
+            case 'wiki_link':
+                return wikiLink.call(this, { ...opts, token });
             default: {
                 const unreachable: never = token;
                 throw new Error(`Unknown inline token: ${unreachable}`);

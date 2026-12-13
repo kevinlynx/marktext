@@ -644,6 +644,7 @@
         "fancyLists": "Harfli ve Roma rakamlı listeler",
         "highlightSyntax": "Vurgu (==metin==)",
         "inlineDiff": "Satır içi fark ({+ … +})",
+        "wikiLinkSyntax": "Obsidian wiki bağlantıları ([[not]])",
         "multilineBlockquote": "Çok satırlı alıntı (>>>)",
         "githubAlerts": "GitHub uyarılarını etkinleştir",
         "frontmatterType": {

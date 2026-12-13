@@ -644,6 +644,7 @@
         "fancyLists": "Listen mit Buchstaben und römischen Ziffern",
         "highlightSyntax": "Hervorhebung (==text==)",
         "inlineDiff": "Inline-Diff ({+ … +})",
+        "wikiLinkSyntax": "Obsidian-Wikilinks ([[Notiz]])",
         "multilineBlockquote": "Mehrzeiliges Zitat (>>>)",
         "githubAlerts": "GitHub-Hinweise aktivieren",
         "frontmatterType": {

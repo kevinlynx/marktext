@@ -31,6 +31,7 @@ export type Token
         | InlineDiffToken
         | SuperSubScriptToken
         | FootnoteIdentifierToken
+        | WikiLinkToken
         | ImageToken
         | LinkToken
         | ReferenceLinkToken
@@ -158,6 +159,15 @@ export type ImageToken = IBaseToken & {
         first: string;
         second: string;
     };
+};
+
+export type WikiLinkToken = IBaseToken & {
+    type: 'wiki_link';
+    // Obsidian-style destination between `[[` and `]]`, before `|`; may carry
+    // a `#heading` or `^block` fragment.
+    target: string;
+    // Empty when the link has no `|alias` part.
+    alias: string;
 };
 
 export type LinkToken = IBaseToken & {

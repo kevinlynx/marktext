@@ -9,6 +9,7 @@ export const DEFAULT_OPTIONS = {
     superSubScript: true,
     highlightSyntax: false,
     inlineDiff: false,
+    wikiLinkSyntax: false,
     multilineBlockquote: false,
     githubAlerts: false,
     fancyLists: false,

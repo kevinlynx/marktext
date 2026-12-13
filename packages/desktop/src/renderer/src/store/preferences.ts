@@ -84,6 +84,7 @@ export interface PreferencesState {
   fancyLists: boolean
   highlightSyntax: boolean
   inlineDiff: boolean
+  wikiLinkSyntax: boolean
   multilineBlockquote: boolean
   githubAlerts: boolean
   isHtmlEnabled: boolean
@@ -210,6 +211,7 @@ export const usePreferencesStore = defineStore('preferences', {
     fancyLists: false,
     highlightSyntax: false,
     inlineDiff: false,
+    wikiLinkSyntax: true,
     multilineBlockquote: false,
     githubAlerts: false,
     isHtmlEnabled: true,

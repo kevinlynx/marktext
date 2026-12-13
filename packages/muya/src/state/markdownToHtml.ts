@@ -207,6 +207,7 @@ export class MarkdownToHtml {
             texMathDollars: options.texMathDollars ?? true,
             highlightSyntax: options.highlightSyntax ?? false,
             inlineDiff: options.inlineDiff ?? false,
+            wikiLinkSyntax: options.wikiLinkSyntax ?? false,
             multilineBlockquote: options.multilineBlockquote ?? false,
             githubAlerts: options.githubAlerts ?? false,
             fancyLists: options.fancyLists ?? false,

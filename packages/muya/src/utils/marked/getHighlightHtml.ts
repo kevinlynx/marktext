@@ -14,6 +14,7 @@ import mathExtension, { doubleBackslashMathExtension, gfmMathExtension, singleBa
 import multilineBlockquoteExtension from './extensions/multilineBlockquote';
 import referenceDefinitionTabs from './extensions/referenceDefinitionTabs';
 import superSubScriptExtension from './extensions/superSubscript';
+import wikiLinkExtension from './extensions/wikiLink';
 import fm, { frontMatterRender } from './frontMatter';
 import { DEFAULT_OPTIONS } from './options';
 import walkTokens from './walkTokens';
@@ -43,7 +44,7 @@ function highlight(code: string, lang: string) {
 
 export function getHighlightHtml(src: string, options: ILexOption = {}) {
     options = Object.assign({}, DEFAULT_OPTIONS, options);
-    const { footnote, frontMatter, texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash, superSubScript, highlightSyntax, inlineDiff, multilineBlockquote, fancyLists }
+    const { footnote, frontMatter, texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash, superSubScript, highlightSyntax, inlineDiff, wikiLinkSyntax, multilineBlockquote, fancyLists }
         = options;
 
     // Use a fresh Marked instance; repeated use() chains walkTokens and corrupts repeated renders.
@@ -101,6 +102,9 @@ export function getHighlightHtml(src: string, options: ILexOption = {}) {
 
     if (inlineDiff)
         marked.use(inlineDiffExtension());
+
+    if (wikiLinkSyntax)
+        marked.use(wikiLinkExtension());
 
     marked.use(multilineBlockquoteExtension(multilineBlockquote === true));
     marked.use(githubAlertsExtension(options.githubAlerts === true));

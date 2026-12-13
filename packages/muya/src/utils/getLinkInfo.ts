@@ -5,6 +5,9 @@ export interface IExtractedLinkInfo {
     raw: string;
     text: string;
     range: { start: number; end: number } | null;
+    // Obsidian wikilink destination as written (`note#heading`), resolved by
+    // the host against the document directory.
+    wikiTarget?: string;
 }
 
 function readHref(el: HTMLElement): string | null {
@@ -38,10 +41,13 @@ export function getLinkInfo(el: HTMLElement): IExtractedLinkInfo | null {
     if (!raw)
         return null;
 
+    const wikiTarget = el.dataset.wikiTarget;
+
     return {
         href: readHref(el),
         raw,
         text: el.textContent ?? '',
         range: parseRange(el.dataset.start, el.dataset.end),
+        ...(wikiTarget !== undefined ? { wikiTarget } : {}),
     };
 }

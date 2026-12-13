@@ -644,6 +644,7 @@
         "fancyLists": "Listy literowe i z liczbami rzymskimi",
         "highlightSyntax": "Wyróżnienie (==tekst==)",
         "inlineDiff": "Zmiany w linii ({+ … +})",
+        "wikiLinkSyntax": "Linki wiki Obsidian ([[notatka]])",
         "multilineBlockquote": "Wielowierszowy cytat (>>>)",
         "githubAlerts": "Włącz alerty GitHub",
         "frontmatterType": {

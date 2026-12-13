@@ -360,17 +360,50 @@ ipcMain.on('mt::cmd-add-folder', event => {
 })
 
 interface FormatLinkPayload {
-  data: { href?: string; text?: string }
+  data: { href?: string; text?: string; wikiTarget?: string }
   dirname?: string
   readOnly?: boolean
 }
 
+// `[[note]]` targets are note names relative to the document, not URL paths.
+// Open a matching local note in MarkText; otherwise let Obsidian resolve the
+// absolute path inside whichever vault contains it (no vault name is known).
+const openWikiLink = (win: BrowserWindow, target: string, dirname: string, readOnly?: boolean): void => {
+  const hashIndex = target.indexOf('#')
+  const rawPath = (hashIndex === -1 ? target : target.slice(0, hashIndex)).trim()
+  const anchor = hashIndex === -1 ? '' : target.slice(hashIndex + 1).trim()
+  if (!rawPath) {
+    return
+  }
+
+  const withExtension = /\.[^./\\]+$/.test(rawPath) ? rawPath : `${rawPath}.md`
+
+  if (dirname) {
+    const pathname = path.isAbsolute(withExtension)
+      ? path.normalize(withExtension)
+      : path.normalize(path.join(dirname, withExtension))
+    if (isFile(pathname)) {
+      openFileOrFolder(win, pathname, { anchor, readOnly })
+      return
+    }
+    void shell.openExternal(`obsidian://open?path=${encodeURIComponent(pathname)}`)
+    return
+  }
+
+  void shell.openExternal(`obsidian://open?file=${encodeURIComponent(target)}`)
+}
+
 ipcMain.on('mt::format-link-click', async(e, { data, dirname, readOnly }: FormatLinkPayload) => {
-  if (!data || (!data.href && !data.text)) {
+  if (!data || (!data.href && !data.text && data.wikiTarget === undefined)) {
     return
   }
   const win = BrowserWindow.fromWebContents(e.sender)
   if (!win) {
+    return
+  }
+
+  if (data.wikiTarget !== undefined) {
+    openWikiLink(win, data.wikiTarget, dirname ?? '', readOnly)
     return
   }
 
@@ -389,6 +422,9 @@ ipcMain.on('mt::format-link-click', async(e, { data, dirname, readOnly }: Format
   }
 
   if (URL_REG.test(urlCandidate)) {
+    shell.openExternal(urlCandidate)
+    return
+  } else if (/^obsidian:\/\//i.test(urlCandidate)) {
     shell.openExternal(urlCandidate)
     return
   } else if (/^[a-z0-9]+:\/\//i.test(urlCandidate)) {

@@ -159,6 +159,7 @@ export const CLASS_NAMES = genUpper2LowerKeyHash([
     'MU_LANGUAGE_INPUT',
     'MU_LINK',
     'MU_LINK_IN_BRACKET',
+    'MU_WIKI_LINK',
     'MU_LIST_ITEM',
     'MU_LOOSE_LIST_ITEM',
     'MU_DISPLAY_MATH',
@@ -371,6 +372,8 @@ export const MUYA_DEFAULT_OPTIONS = {
     texMathDoubleBackslash: false,
     highlightSyntax: false,
     inlineDiff: false,
+    // Obsidian-style `[[note]]` / `[[note|alias]]` links.
+    wikiLinkSyntax: false,
     multilineBlockquote: false,
     githubAlerts: false,
     // pandoc's `fancy_lists`: `a.`, `IV.`, `(1)` and `b)` ordered list markers.

@@ -643,6 +643,7 @@
         "texMathDoubleBackslash": "TeX math with double-backslash delimiters",
         "fancyLists": "Letter and Roman numeral lists",
         "highlightSyntax": "Highlight (==text==)",
+        "wikiLinkSyntax": "Obsidian wikilinks ([[note]])",
         "inlineDiff": "Inline diff ({+ … +})",
         "multilineBlockquote": "Multiline blockquote (>>>)",
         "githubAlerts": "Enable GitHub Alerts",

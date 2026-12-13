@@ -119,6 +119,13 @@
           more="https://docs.gitlab.com/user/markdown/#inline-diff"
         />
         <bool
+          id="setting-wikiLinkSyntax"
+          :description="preferenceLabel('wikiLinkSyntax')"
+          :bool="wikiLinkSyntax"
+          :on-change="(value) => onSelectChange('wikiLinkSyntax', value)"
+          more="https://help.obsidian.md/links"
+        />
+        <bool
           id="setting-githubAlerts"
           :description="preferenceLabel('githubAlerts')"
           :bool="githubAlerts"
@@ -268,6 +275,7 @@ const {
   fancyLists,
   highlightSyntax,
   inlineDiff,
+  wikiLinkSyntax,
   multilineBlockquote,
   githubAlerts,
   isHtmlEnabled,

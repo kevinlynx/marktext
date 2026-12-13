@@ -643,6 +643,7 @@
         "texMathDoubleBackslash": "使用双反斜杠分隔符的 TeX 数学公式",
         "fancyLists": "字母和罗马数字列表",
         "highlightSyntax": "高亮 (==文本==)",
+        "wikiLinkSyntax": "Obsidian 双链 ([[笔记]])",
         "inlineDiff": "行内差异 ({+ … +})",
         "multilineBlockquote": "多行引用块 (>>>)",
         "githubAlerts": "启用 GitHub 提示块",

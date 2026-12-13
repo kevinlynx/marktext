@@ -644,6 +644,7 @@
         "fancyLists": "알파벳 및 로마 숫자 목록",
         "highlightSyntax": "형광펜 (==텍스트==)",
         "inlineDiff": "인라인 diff ({+ … +})",
+        "wikiLinkSyntax": "Obsidian 위키링크 ([[노트]])",
         "multilineBlockquote": "여러 줄 인용 (>>>)",
         "githubAlerts": "GitHub 알림 사용",
         "frontmatterType": {

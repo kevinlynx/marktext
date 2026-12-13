@@ -644,6 +644,7 @@
         "fancyLists": "Lijsten met letters en Romeinse cijfers",
         "highlightSyntax": "Markeren (==tekst==)",
         "inlineDiff": "Inline diff ({+ … +})",
+        "wikiLinkSyntax": "Obsidian-wikilinks ([[notitie]])",
         "multilineBlockquote": "Meerregelig citaat (>>>)",
         "githubAlerts": "GitHub-meldingen inschakelen",
         "frontmatterType": {

@@ -644,6 +644,7 @@
         "fancyLists": "Elenchi con lettere e numeri romani",
         "highlightSyntax": "Evidenziazione (==testo==)",
         "inlineDiff": "diff (differenze) in linea ({+ … +})",
+        "wikiLinkSyntax": "Wikilink di Obsidian ([[nota]])",
         "multilineBlockquote": "Citazione multilinea (>>>)",
         "githubAlerts": "Abilitazione degli Alert GitHub",
         "frontmatterType": {

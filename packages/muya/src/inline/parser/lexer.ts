@@ -9,14 +9,14 @@ import { matchExtension } from './atomicExtension';
 import { matchExtendedAutoLink } from './autoLink';
 import { BracketScanner } from './brackets';
 import { CodeSpanScanner } from './codeSpan';
-import { consumeAutoLink, consumeAutoLinkExtension, consumeBacklash, consumeBackslashMath, consumeBacktickRun, consumeBracket, consumeChunk, consumeDelimiterSpan, consumeFootnote, consumeHardLineBreak, consumeHtmlEscape, consumeHtmlTag, consumePrefix, consumeSoftLineBreak, consumeSuperSubScript, consumeTailHeader, pushPending } from './consume';
+import { consumeAutoLink, consumeAutoLinkExtension, consumeBacklash, consumeBackslashMath, consumeBacktickRun, consumeBracket, consumeChunk, consumeDelimiterSpan, consumeFootnote, consumeHardLineBreak, consumeHtmlEscape, consumeHtmlTag, consumePrefix, consumeSoftLineBreak, consumeSuperSubScript, consumeTailHeader, consumeWikiLink, pushPending } from './consume';
 import { scanDelimiterSpans } from './delimiters';
 import { resolveInlineFeatures } from './features';
 import { lowerPriority } from './precedence';
 import { matchPrefix } from './prefix';
 import { BLOCK_PROFILES } from './profiles';
 import { HtmlTagScanner } from './rawHtml';
-import { BACKSLASH_MATH_RULES, emojiValidateRules, inlineRules } from './rules';
+import { BACKSLASH_MATH_RULES, emojiValidateRules, inlineRules, WIKI_LINK_RULE } from './rules';
 import { SourceWindow } from './sourceWindow';
 
 // pandoc's `tex_math_single_backslash` and `tex_math_double_backslash`. These
@@ -149,8 +149,22 @@ const INLINE_RULES: readonly IRegexRule[] = [
     { match: matchTailHeader, consume: consumeTailHeader },
 ];
 
+// Wikilinks own their brackets before the link scanner, which would read
+// `[[note]](url)` as a CommonMark link with the text `[note]`.
+function matchWikiLink(state: ILexState): RegExpExecArray | null {
+    if (!state.options.wikiLinkSyntax || state.src[0] !== '[')
+        return null;
+    return WIKI_LINK_RULE.exec(state.src);
+}
+
 function consumeInlineSource(state: ILexState): void {
     while (state.src.length) {
+        const wikiLink = matchWikiLink(state);
+        if (wikiLink) {
+            consumeWikiLink(state, wikiLink);
+            continue;
+        }
+
         if (state.src[0] === '`') {
             const code = state.codeSpans.read(state.window.local(state.pos))!;
             consumeBacktickRun(state, code);

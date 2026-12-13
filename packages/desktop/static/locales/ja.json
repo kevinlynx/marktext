@@ -644,6 +644,7 @@
         "fancyLists": "英字・ローマ数字のリスト",
         "highlightSyntax": "ハイライト (==テキスト==)",
         "inlineDiff": "インライン差分 ({+ … +})",
+        "wikiLinkSyntax": "Obsidian のウィキリンク ([[ノート]])",
         "multilineBlockquote": "複数行引用 (>>>)",
         "githubAlerts": "GitHub アラートを有効にする",
         "frontmatterType": {

@@ -14,6 +14,7 @@ export interface ILexOption {
     superSubScript?: boolean;
     highlightSyntax?: boolean;
     inlineDiff?: boolean;
+    wikiLinkSyntax?: boolean;
     multilineBlockquote?: boolean;
     githubAlerts?: boolean;
     fancyLists?: boolean;

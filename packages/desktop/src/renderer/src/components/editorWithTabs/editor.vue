@@ -197,6 +197,7 @@ const {
   fancyLists,
   highlightSyntax,
   inlineDiff,
+  wikiLinkSyntax,
   multilineBlockquote,
   githubAlerts,
   isHtmlEnabled,
@@ -572,6 +573,10 @@ watch(highlightSyntax, (value, oldValue) => {
 
 watch(inlineDiff, (value, oldValue) => {
   if (value !== oldValue) applyOutlineAffectingOption({ inlineDiff: value })
+})
+
+watch(wikiLinkSyntax, (value, oldValue) => {
+  if (value !== oldValue) applyOutlineAffectingOption({ wikiLinkSyntax: value })
 })
 
 watch(githubAlerts, (value, oldValue) => {
@@ -1776,6 +1781,7 @@ onMounted(() => {
     fancyLists: fancyLists.value,
     highlightSyntax: highlightSyntax.value,
     inlineDiff: inlineDiff.value,
+    wikiLinkSyntax: wikiLinkSyntax.value,
     multilineBlockquote: multilineBlockquote.value,
     githubAlerts: githubAlerts.value,
     disableHtml: !isHtmlEnabled.value,

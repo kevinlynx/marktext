@@ -117,6 +117,7 @@ export interface UserPreferences extends RecoveryPreferences {
   fancyLists: boolean
   highlightSyntax: boolean
   inlineDiff: boolean
+  wikiLinkSyntax: boolean
   githubAlerts: boolean
   multilineBlockquote: boolean
   isHtmlEnabled: boolean
