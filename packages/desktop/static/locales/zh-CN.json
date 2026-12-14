@@ -418,6 +418,7 @@
       "files": "文件与保存",
       "markdown": "Markdown",
       "images": "图片与导出",
+      "sync": "同步",
       "keybindings": "快捷键"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "检测中…",
       "recheck": "重新检测",
       "failed": "检测失败，请重新检测。"
+    },
+    "sync": {
+      "title": "云端同步",
+      "connection": "服务器连接",
+      "noVault": "请先打开一个目录。同步配置按仓库保存在 .marktext/vault.json 中。",
+      "loadError": "无法加载仓库配置：{error}",
+      "enable": "启用云端同步",
+      "enableNote": "每次连接后会比较所选文件夹中的 Markdown 文件与服务端内容。",
+      "serverUrl": "服务器地址",
+      "apiToken": "API 令牌",
+      "apiTokenNote": "由 fast-note-sync-service 服务端签发，仅保存在本机的 preferences.json 中。",
+      "clientType": "客户端类型",
+      "clientTypeNote": "必须与服务端控制台签发令牌时选择的客户端类型一致，例如 MarkText。",
+      "vault": "仓库",
+      "vaultNote": "用于在服务端归类这些笔记的仓库名称。",
+      "folderNote": "当前打开的目录即同步仓库，其配置文件不会参与同步：",
+      "excludeFolders": "排除的文件夹",
+      "excludeFoldersNote": "每行一个文件夹，相对仓库根目录，例如 drafts 或 private/cache。仅写文件夹名时会在任意层级匹配。",
+      "excludeExtensions": "排除的扩展名",
+      "excludeExtensionsNote": "每行一个扩展名，不带点号，例如 tmp 或 pdf。",
+      "status": "状态",
+      "logs": "同步日志",
+      "logsNote": "最近的同步活动，最新的记录在底部。日志保存在应用数据目录的 sync-activity.log 中。",
+      "refresh": "刷新",
+      "clear": "清空",
+      "logsEmpty": "暂无同步活动。",
+      "apply": "应用并重新连接",
+      "applyNote": "修改以上设置后，需要点击应用才会生效。",
+      "lastSynced": "上次同步于 {time}",
+      "states": {
+        "disabled": "已禁用",
+        "disconnected": "未连接",
+        "connecting": "正在连接",
+        "connected": "已连接",
+        "syncing": "正在同步",
+        "error": "错误"
+      }
     }
   },
   "about": {

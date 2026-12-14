@@ -418,6 +418,7 @@
       "files": "Archivos y guardado",
       "markdown": "Markdown",
       "images": "Imágenes y exportación",
+      "sync": "Sincronización",
       "keybindings": "Atajos de teclado"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "Comprobando…",
       "recheck": "Volver a comprobar",
       "failed": "La detección ha fallado. Vuelve a comprobar."
+    },
+    "sync": {
+      "title": "Sincronización en la nube",
+      "connection": "Conexión con el servidor",
+      "noVault": "Open a folder first. Sync settings are stored per vault in .marktext/vault.json.",
+      "loadError": "Cannot load vault settings: {error}",
+      "enable": "Activar la sincronización en la nube",
+      "enableNote": "Los archivos Markdown de la carpeta seleccionada se comparan con el servidor en cada conexión.",
+      "serverUrl": "URL del servidor",
+      "apiToken": "Token de API",
+      "apiTokenNote": "Emitido por tu servidor fast-note-sync-service. Se guarda localmente en preferences.json.",
+      "clientType": "Tipo de cliente",
+      "clientTypeNote": "Debe coincidir con el tipo de cliente para el que se emitió el token en la consola del servidor de sincronización, por ejemplo MarkText.",
+      "vault": "Bóveda",
+      "vaultNote": "Nombre de la bóveda que agrupa estas notas en el servidor.",
+      "folderNote": "Solo se sincronizan los archivos Markdown de esta carpeta.",
+      "excludeFolders": "Carpetas excluidas",
+      "excludeFoldersNote": "Una carpeta por línea, relativa al vault, por ejemplo drafts o private/cache. Un nombre de carpeta sin ruta coincide en cualquier nivel.",
+      "excludeExtensions": "Extensiones excluidas",
+      "excludeExtensionsNote": "Una extensión por línea sin el punto, por ejemplo tmp o pdf.",
+      "status": "Estado",
+      "logs": "Registro de sincronización",
+      "logsNote": "Actividad de sincronización reciente, con las entradas más nuevas al final. El registro se guarda como sync-activity.log en el directorio de datos de la aplicación.",
+      "refresh": "Actualizar",
+      "clear": "Borrar",
+      "logsEmpty": "Aún no hay actividad de sincronización.",
+      "apply": "Aplicar y reconectar",
+      "applyNote": "Los cambios anteriores se aplican al pulsar Aplicar.",
+      "lastSynced": "Última sincronización {time}",
+      "states": {
+        "disabled": "Desactivado",
+        "disconnected": "Desconectado",
+        "connecting": "Conectando",
+        "connected": "Conectado",
+        "syncing": "Sincronizando",
+        "error": "Error"
+      }
     }
   },
   "about": {

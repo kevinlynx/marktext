@@ -35,6 +35,7 @@ export interface UserPreferences extends RecoveryPreferences {
   zoom: number
   hideScrollbar: boolean
   smoothScrolling: boolean
+  syncApiToken: string
   wordWrapInToc: boolean
   tocPosition: 'left' | 'right'
   treePathExcludePatterns: string[]

@@ -31,6 +31,10 @@
       v-if="category === 'images'"
       embedded
     />
+    <sync-settings
+      v-if="category === 'sync'"
+      embedded
+    />
   </div>
 </template>
 
@@ -42,6 +46,7 @@ import EditorSettings from './editor/index.vue'
 import ThemeSettings from './theme/index.vue'
 import SpellcheckerSettings from './spellchecker/index.vue'
 import ImageSettings from './image/index.vue'
+import SyncSettings from './sync/index.vue'
 
 defineProps<{ category: PreferenceCategoryId }>()
 const { t } = useI18n()

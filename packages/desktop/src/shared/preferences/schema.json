@@ -42,6 +42,11 @@
     "type": "boolean",
     "default": true
   },
+  "syncApiToken": {
+    "description": "Sync--API token issued by the sync server. Stored globally, never inside the vault.",
+    "type": "string",
+    "default": ""
+  },
   "wordWrapInToc": {
     "description": "General--Whether to enable word wrap in TOC.",
     "type": "boolean",

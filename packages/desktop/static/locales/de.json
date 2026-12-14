@@ -418,6 +418,7 @@
       "files": "Dateien und Speichern",
       "markdown": "Markdown",
       "images": "Bilder und Export",
+      "sync": "Synchronisierung",
       "keybindings": "Tastenkürzel"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "Wird geprüft…",
       "recheck": "Erneut prüfen",
       "failed": "Erkennung fehlgeschlagen. Bitte erneut prüfen."
+    },
+    "sync": {
+      "title": "Cloud-Synchronisierung",
+      "connection": "Serververbindung",
+      "noVault": "Open a folder first. Sync settings are stored per vault in .marktext/vault.json.",
+      "loadError": "Cannot load vault settings: {error}",
+      "enable": "Cloud-Synchronisierung aktivieren",
+      "enableNote": "Markdown-Dateien im ausgewählten Ordner werden bei jeder Verbindung mit dem Server abgeglichen.",
+      "serverUrl": "Server-URL",
+      "apiToken": "API-Token",
+      "apiTokenNote": "Wird von deinem fast-note-sync-service-Server ausgestellt. Lokal in preferences.json gespeichert.",
+      "clientType": "Client-Typ",
+      "clientTypeNote": "Muss dem Client-Typ entsprechen, für den das Token in der Sync-Server-Konsole ausgestellt wurde, z. B. MarkText.",
+      "vault": "Vault",
+      "vaultNote": "Vault-Name, der diese Notizen auf dem Server gruppiert.",
+      "folderNote": "Nur Markdown-Dateien in diesem Ordner werden synchronisiert.",
+      "excludeFolders": "Ausgeschlossene Ordner",
+      "excludeFoldersNote": "Ein Ordner pro Zeile, relativ zum Vault, z. B. drafts oder private/cache. Ein reiner Ordnername wird auf jeder Ebene gefunden.",
+      "excludeExtensions": "Ausgeschlossene Erweiterungen",
+      "excludeExtensionsNote": "Eine Erweiterung pro Zeile ohne Punkt, z. B. tmp oder pdf.",
+      "status": "Status",
+      "logs": "Synchronisierungsprotokoll",
+      "logsNote": "Letzte Synchronisierungsaktivitäten, die neuesten Einträge stehen unten. Das Protokoll wird als sync-activity.log im Anwendungsdatenverzeichnis gespeichert.",
+      "refresh": "Aktualisieren",
+      "clear": "Leeren",
+      "logsEmpty": "Noch keine Synchronisierungsaktivität.",
+      "apply": "Anwenden & neu verbinden",
+      "applyNote": "Änderungen an den Einstellungen werden nach dem Anwenden wirksam.",
+      "lastSynced": "Zuletzt synchronisiert {time}",
+      "states": {
+        "disabled": "Deaktiviert",
+        "disconnected": "Nicht verbunden",
+        "connecting": "Verbinden",
+        "connected": "Verbunden",
+        "syncing": "Synchronisieren",
+        "error": "Fehler"
+      }
     }
   },
   "about": {

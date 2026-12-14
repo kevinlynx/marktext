@@ -418,6 +418,7 @@
       "files": "Pliki i zapisywanie",
       "markdown": "Markdown",
       "images": "Obrazy i eksport",
+      "sync": "Synchronizacja",
       "keybindings": "Skróty klawiszowe"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "Sprawdzanie…",
       "recheck": "Sprawdź ponownie",
       "failed": "Wykrywanie nie powiodło się. Sprawdź ponownie."
+    },
+    "sync": {
+      "title": "Synchronizacja w chmurze",
+      "connection": "Połączenie z serwerem",
+      "noVault": "Open a folder first. Sync settings are stored per vault in .marktext/vault.json.",
+      "loadError": "Cannot load vault settings: {error}",
+      "enable": "Włącz synchronizację w chmurze",
+      "enableNote": "Pliki Markdown w wybranym folderze są porównywane z serwerem przy każdym połączeniu.",
+      "serverUrl": "Adres URL serwera",
+      "apiToken": "Token API",
+      "apiTokenNote": "Wydawany przez serwer fast-note-sync-service. Przechowywany lokalnie w preferences.json.",
+      "clientType": "Typ klienta",
+      "clientTypeNote": "Musi odpowiadać typowi klienta, dla którego wystawiono token w konsoli serwera synchronizacji, np. MarkText.",
+      "vault": "Skarbiec",
+      "vaultNote": "Nazwa skarbca grupująca te notatki na serwerze.",
+      "folderNote": "Synchronizowane są tylko pliki Markdown w tym folderze.",
+      "excludeFolders": "Wykluczone foldery",
+      "excludeFoldersNote": "Jeden folder w wierszu, względem magazynu, np. drafts lub private/cache. Sama nazwa folderu pasuje na każdym poziomie.",
+      "excludeExtensions": "Wykluczone rozszerzenia",
+      "excludeExtensionsNote": "Jedno rozszerzenie w wierszu, bez kropki, np. tmp lub pdf.",
+      "status": "Stan",
+      "logs": "Dziennik synchronizacji",
+      "logsNote": "Ostatnia aktywność synchronizacji, najnowsze wpisy na dole. Dziennik jest zapisywany jako sync-activity.log w katalogu danych aplikacji.",
+      "refresh": "Odśwież",
+      "clear": "Wyczyść",
+      "logsEmpty": "Brak aktywności synchronizacji.",
+      "apply": "Zastosuj i połącz ponownie",
+      "applyNote": "Powyższe ustawienia zaczną obowiązywać po zastosowaniu.",
+      "lastSynced": "Ostatnia synchronizacja {time}",
+      "states": {
+        "disabled": "Wyłączone",
+        "disconnected": "Rozłączone",
+        "connecting": "Łączenie",
+        "connected": "Połączone",
+        "syncing": "Synchronizacja",
+        "error": "Błąd"
+      }
     }
   },
   "about": {

@@ -31,6 +31,10 @@ files:
   - '!eslint.config.js'
   - '!jsconfig.json'
   - '!docs/*'
+  # Fetched sync binaries are shipped through extraResources below; keep the
+  # cache and staging copies out of the asar.
+  - '!resources/sync/**'
+  - '!resources/sync-current/**'
 extraResources:
   - from: build/icons
     to: icons
@@ -41,6 +45,13 @@ extraResources:
     filter:
       - '**/*'
       - '!locales/**/!(*.min).json'
+  # Fetched by scripts/fetch-sync-binary.mjs (pinned upstream release and
+  # checksums). The staging directory also carries the upstream Apache-2.0
+  # LICENSE next to the binary.
+  - from: resources/sync-current
+    to: sync
+    filter:
+      - '**/*'
 npmRebuild: false
 electronLanguages: # Keep Chromium/AppKit locales for the UI languages MarkText supports
   # Values must cover both spellings: "xx-YY" .pak files on Windows/Linux and

@@ -6,6 +6,7 @@ import BaseWindow, { WindowLifecycle, WindowType, type EnvLike, type PreferenceL
 import type Accessor from '../app/accessor'
 import { centerWindowOptions } from './utils'
 import { TITLE_BAR_HEIGHT, preferencesWinOptions, isLinux, isOsx } from '../config'
+import { getSyncManager } from '../sync/manager'
 import log from 'electron-log'
 
 class SettingWindow extends BaseWindow {
@@ -88,6 +89,7 @@ class SettingWindow extends BaseWindow {
     })
 
     win.on('closed', () => {
+      if (this.id != null) getSyncManager()?.clearSettingsContext(this.id)
       this.emit('window-closed')
 
       this.browserWindow = null

@@ -8,6 +8,7 @@ import type { IKeyboardLayoutInfo, IKeyboardMapping } from 'native-keymap'
 import type { TabOptions, SidebarOpenOptions, PageOptions, ExportType, SerializedStat, LineEnding, FileChangeDetail, PandocExportPayload } from './files'
 import type { MenuTemplate, MenuPopupPosition } from './menu'
 import type { PandocCommandInfo } from './pandoc'
+import type { SyncLogEntry, SyncStatus, SyncVaultContext, VaultSyncConfig } from './sync'
 
 export interface SaveDialogRequest {
   title?: string
@@ -97,6 +98,13 @@ export interface IpcInvokeChannels extends StateIpcInvokeChannels {
   'mt::spellchecker-set-enabled': { args: [enabled: boolean]; ret: void }
   'mt::spellchecker-switch-language': { args: [language: string]; ret: void }
   'mt::uploader::upload': { args: [req: unknown]; ret: unknown }
+  'mt::sync::context': { args: []; ret: SyncVaultContext }
+  'mt::sync::update-config': {
+    args: [patch: Partial<VaultSyncConfig>, apiToken?: string]
+    ret: SyncVaultContext
+  }
+  'mt::sync::logs': { args: []; ret: SyncLogEntry[] }
+  'mt::sync::clear-logs': { args: []; ret: void }
   'mt::win::is-fullscreen': { args: []; ret: boolean }
   'mt::win::is-maximized': { args: []; ret: boolean }
   // Main derives the BrowserWindow via BrowserWindow.fromWebContents(e.sender);
@@ -251,6 +259,9 @@ export interface IpcMainEventChannels extends StateIpcMainEvents {
   'mt::show-command-palette': []
   'mt::show-export-dialog': [type: ExportType]
   'mt::show-notification': [payload: unknown]
+  'mt::sync::status': [status: SyncStatus]
+  'mt::sync::log-entry': [entry: SyncLogEntry]
+  'mt::sync::context-changed': []
   'mt::spelling-replace-misspelling': [payload: unknown]
   'mt::spelling-show-switch-language': []
   'mt::switch-tab-by-file_path': [filePath: string, options?: TabOptions]

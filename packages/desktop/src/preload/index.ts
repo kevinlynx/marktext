@@ -20,6 +20,7 @@ import type {
   SaveDialogRequest,
   ClipboardImageWriteOptions
 } from '@shared/types/ipc'
+import type { VaultSyncConfig } from '@shared/types/sync'
 
 type RendererEventListener<K extends keyof IpcMainEventChannels> = (
   event: IpcRendererEvent,
@@ -271,6 +272,29 @@ const electronAPI = {
 // (`pathe.posix.posix === pathe.posix`), which breaks `contextBridge` cloning.
 const pathAPI = createPlatformPath((bootInfo?.platform || process.platform) === 'win32')
 
+const syncAPI = {
+  getContext: () => invoke('mt::sync::context'),
+  updateConfig: (patch: Partial<VaultSyncConfig>, apiToken?: string) =>
+    invoke('mt::sync::update-config', patch, apiToken),
+  getLogs: () => invoke('mt::sync::logs'),
+  clearLogs: () => invoke('mt::sync::clear-logs'),
+  onStatus: (handler: (status: unknown) => void) => {
+    const sub = (_e: IpcRendererEvent, status: unknown) => handler(status)
+    ipcRenderer.on('mt::sync::status', sub)
+    return () => ipcRenderer.removeListener('mt::sync::status', sub)
+  },
+  onLog: (handler: (entry: unknown) => void) => {
+    const sub = (_e: IpcRendererEvent, entry: unknown) => handler(entry)
+    ipcRenderer.on('mt::sync::log-entry', sub)
+    return () => ipcRenderer.removeListener('mt::sync::log-entry', sub)
+  },
+  onContextChanged: (handler: () => void) => {
+    const sub = () => handler()
+    ipcRenderer.on('mt::sync::context-changed', sub)
+    return () => ipcRenderer.removeListener('mt::sync::context-changed', sub)
+  }
+}
+
 // Shared keyboard helpers and bundled packages read `process.platform` at module
 // load time. Expose a minimal browser-safe `process` global so those imports
 // don't throw before the Vue app can mount.
@@ -297,6 +321,7 @@ try {
   contextBridge.exposeInMainWorld('uploader', uploaderAPI)
   contextBridge.exposeInMainWorld('fonts', fontsAPI)
   contextBridge.exposeInMainWorld('diagram', diagramAPI)
+  contextBridge.exposeInMainWorld('sync', syncAPI)
 } catch (error) {
   console.error(error)
 }

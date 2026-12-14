@@ -17,6 +17,9 @@ test-results/
 playwright-report/
 .playwright-mcp/
 *.min.json
+packages/desktop/resources/sync/
+packages/desktop/resources/sync-current/
+sync-test-vault/
 .claude/settings.local.json
 .claude/
 .codex/

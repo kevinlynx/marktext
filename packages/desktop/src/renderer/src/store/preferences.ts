@@ -26,6 +26,7 @@ export interface PreferencesState {
   zoom: number
   hideScrollbar: boolean
   smoothScrolling: boolean
+  syncApiToken: string
   wordWrapInToc: boolean
   tocPosition: 'left' | 'right'
   fileSortBy: FileSortBy | string
@@ -153,6 +154,7 @@ export const usePreferencesStore = defineStore('preferences', {
     zoom: 1.0,
     hideScrollbar: false,
     smoothScrolling: true,
+    syncApiToken: '',
     wordWrapInToc: false,
     tocPosition: 'left',
     fileSortBy: 'created',

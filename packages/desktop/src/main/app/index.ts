@@ -22,6 +22,7 @@ import { WindowType } from '../windows/base'
 import { resolveExistingPath } from '../windows/projectRoots'
 import EditorWindow, { type FileOpenOptions } from '../windows/editor'
 import SettingWindow from '../windows/setting'
+import { getSyncManager } from '../sync/manager'
 import { setLanguage } from '../i18n'
 import { matchSupportedLanguage } from 'common/i18n'
 import { getNativeThemeSource, isDarkApplicationTheme } from './nativeTheme'
@@ -388,13 +389,14 @@ class App {
     return editor
   }
 
-  private _createSettingWindow(category?: string | null): void {
+  private _createSettingWindow(category?: string | null): BrowserWindow {
     const setting = new SettingWindow(this._accessor)
     const nativeWindow = setting.createWindow(category ?? null)
     this._windowManager.add(setting)
     if (this._windowManager.windowCount === 1) {
       this._accessor.menu.setActiveWindow(nativeWindow.id)
     }
+    return nativeWindow
   }
 
   private _openFilesToOpen(): void {
@@ -525,10 +527,13 @@ class App {
     pathsToOpen.length = 0
   }
 
-  private _openSettingsWindow(category?: string | null): void {
+  private _openSettingsWindow(category?: string | null, openerWindowId?: number | null): void {
+    const editorWindowId =
+      openerWindowId === undefined ? this._windowManager.getActiveEditorId() : openerWindowId
     const settingWins = this._windowManager.getWindowsByType(WindowType.SETTINGS)
     if (settingWins.length >= 1) {
       const browserSettingWindow = settingWins[0].win.browserWindow!
+      getSyncManager()?.setSettingsContext(browserSettingWindow.id, editorWindowId)
       browserSettingWindow.webContents.send('settings::change-tab', category)
       if (isLinux) {
         browserSettingWindow.focus()
@@ -537,7 +542,8 @@ class App {
       }
       return
     }
-    this._createSettingWindow(category)
+    const settingsWindow = this._createSettingWindow(category)
+    getSyncManager()?.setSettingsContext(settingsWindow.id, editorWindowId)
   }
 
   private _listenForIpcMain(): void {
@@ -674,8 +680,9 @@ class App {
       ipcMain.emit('app-open-directory-by-id', windowId, dirPath)
     })
 
-    ipcMain.on('mt::open-setting-window', () => {
-      this._openSettingsWindow()
+    ipcMain.on('mt::open-setting-window', (event) => {
+      const editor = this._windowManager.getEditorForWebContents(event.sender)
+      this._openSettingsWindow(undefined, editor?.id ?? null)
     })
 
     ipcMain.on('mt::make-screenshot', (e) => {

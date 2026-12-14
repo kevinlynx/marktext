@@ -418,6 +418,7 @@
       "files": "Файлы и сохранение",
       "markdown": "Markdown",
       "images": "Изображения и экспорт",
+      "sync": "Синхронизация",
       "keybindings": "Сочетания клавиш"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "Проверка…",
       "recheck": "Проверить снова",
       "failed": "Ошибка обнаружения. Повторите проверку."
+    },
+    "sync": {
+      "title": "Облачная синхронизация",
+      "connection": "Подключение к серверу",
+      "noVault": "Open a folder first. Sync settings are stored per vault in .marktext/vault.json.",
+      "loadError": "Cannot load vault settings: {error}",
+      "enable": "Включить облачную синхронизацию",
+      "enableNote": "При каждом подключении файлы Markdown в выбранной папке сравниваются с сервером.",
+      "serverUrl": "URL сервера",
+      "apiToken": "API-токен",
+      "apiTokenNote": "Выдаётся вашим сервером fast-note-sync-service. Хранится локально в preferences.json.",
+      "clientType": "Тип клиента",
+      "clientTypeNote": "Должен совпадать с типом клиента, для которого выпущен токен в консоли сервера синхронизации, например MarkText.",
+      "vault": "Хранилище",
+      "vaultNote": "Имя хранилища, объединяющего эти заметки на сервере.",
+      "folderNote": "Синхронизируются только файлы Markdown в этой папке.",
+      "excludeFolders": "Исключаемые папки",
+      "excludeFoldersNote": "По одной папке в строке, относительно хранилища, например drafts или private/cache. Простое имя папки совпадает на любом уровне.",
+      "excludeExtensions": "Исключаемые расширения",
+      "excludeExtensionsNote": "По одному расширению в строке, без точки, например tmp или pdf.",
+      "status": "Состояние",
+      "logs": "Журнал синхронизации",
+      "logsNote": "Недавняя активность синхронизации, новые записи внизу. Журнал сохраняется как sync-activity.log в каталоге данных приложения.",
+      "refresh": "Обновить",
+      "clear": "Очистить",
+      "logsEmpty": "Активности синхронизации пока нет.",
+      "apply": "Применить и переподключиться",
+      "applyNote": "Изменения вступят в силу после применения.",
+      "lastSynced": "Последняя синхронизация {time}",
+      "states": {
+        "disabled": "Отключено",
+        "disconnected": "Не подключено",
+        "connecting": "Подключение",
+        "connected": "Подключено",
+        "syncing": "Синхронизация",
+        "error": "Ошибка"
+      }
     }
   },
   "about": {

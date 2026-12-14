@@ -418,6 +418,7 @@
       "files": "Dosyalar ve kaydetme",
       "markdown": "Markdown",
       "images": "Görseller ve dışa aktarma",
+      "sync": "Eşitleme",
       "keybindings": "Klavye kısayolları"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "Denetleniyor…",
       "recheck": "Yeniden denetle",
       "failed": "Algılama başarısız. Yeniden denetleyin."
+    },
+    "sync": {
+      "title": "Bulut eşitleme",
+      "connection": "Sunucu bağlantısı",
+      "noVault": "Open a folder first. Sync settings are stored per vault in .marktext/vault.json.",
+      "loadError": "Cannot load vault settings: {error}",
+      "enable": "Bulut eşitlemeyi etkinleştir",
+      "enableNote": "Seçili klasördeki Markdown dosyaları her bağlantıda sunucuyla karşılaştırılır.",
+      "serverUrl": "Sunucu URL'si",
+      "apiToken": "API belirteci",
+      "apiTokenNote": "fast-note-sync-service sunucunuz tarafından verilir. Yerel preferences.json dosyasında saklanır.",
+      "clientType": "İstemci türü",
+      "clientTypeNote": "Eşitleme sunucusu konsolunda belirtecin verildiği istemci türüyle eşleşmelidir; örn. MarkText.",
+      "vault": "Kasa",
+      "vaultNote": "Bu notları sunucuda gruplandıran kasa adı.",
+      "folderNote": "Yalnızca bu klasördeki Markdown dosyaları eşitlenir.",
+      "excludeFolders": "Hariç tutulan klasörler",
+      "excludeFoldersNote": "Kasaya göre her satıra bir klasör, örneğin drafts veya private/cache. Yalnızca klasör adı yazılırsa her derinlikte eşleşir.",
+      "excludeExtensions": "Hariç tutulan uzantılar",
+      "excludeExtensionsNote": "Her satıra nokta olmadan bir uzantı, örneğin tmp veya pdf.",
+      "status": "Durum",
+      "logs": "Eşitleme günlüğü",
+      "logsNote": "Son eşitleme etkinlikleri; en yeni kayıtlar altta görünür. Günlük, uygulama veri dizininde sync-activity.log olarak saklanır.",
+      "refresh": "Yenile",
+      "clear": "Temizle",
+      "logsEmpty": "Henüz eşitleme etkinliği yok.",
+      "apply": "Uygula ve yeniden bağlan",
+      "applyNote": "Yukarıdaki ayarlar uygulandıktan sonra geçerli olur.",
+      "lastSynced": "Son eşitleme {time}",
+      "states": {
+        "disabled": "Devre dışı",
+        "disconnected": "Bağlantı kesildi",
+        "connecting": "Bağlanıyor",
+        "connected": "Bağlandı",
+        "syncing": "Eşitleniyor",
+        "error": "Hata"
+      }
     }
   },
   "about": {

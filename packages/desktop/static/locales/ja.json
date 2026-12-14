@@ -418,6 +418,7 @@
       "files": "ファイルと保存",
       "markdown": "Markdown",
       "images": "画像とエクスポート",
+      "sync": "同期",
       "keybindings": "キーボードショートカット"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "検出中…",
       "recheck": "再検出",
       "failed": "検出に失敗しました。再検出してください。"
+    },
+    "sync": {
+      "title": "クラウド同期",
+      "connection": "サーバー接続",
+      "noVault": "Open a folder first. Sync settings are stored per vault in .marktext/vault.json.",
+      "loadError": "Cannot load vault settings: {error}",
+      "enable": "クラウド同期を有効にする",
+      "enableNote": "接続のたびに、選択したフォルダーの Markdown ファイルをサーバーと比較します。",
+      "serverUrl": "サーバー URL",
+      "apiToken": "API トークン",
+      "apiTokenNote": "fast-note-sync-service サーバーが発行します。ローカルの preferences.json に保存されます。",
+      "clientType": "クライアント種別",
+      "clientTypeNote": "同期サーバーのコンソールでトークンを発行したときのクライアント種別と一致させてください（例: MarkText）。",
+      "vault": "保管庫",
+      "vaultNote": "サーバー上でこれらのノートをまとめる保管庫名です。",
+      "folderNote": "このフォルダー内の Markdown ファイルのみを同期します。",
+      "excludeFolders": "除外フォルダー",
+      "excludeFoldersNote": "1 行に 1 フォルダーを、保管庫からの相対パスで指定します（例: drafts、private/cache）。フォルダー名のみの場合は任意の階層に一致します。",
+      "excludeExtensions": "除外拡張子",
+      "excludeExtensionsNote": "1 行に 1 拡張子を、ドットなしで指定します（例: tmp、pdf）。",
+      "status": "状態",
+      "logs": "同期ログ",
+      "logsNote": "最近の同期アクティビティです。新しい記録ほど下に表示されます。ログはアプリのデータディレクトリに sync-activity.log として保存されます。",
+      "refresh": "更新",
+      "clear": "クリア",
+      "logsEmpty": "同期アクティビティはまだありません。",
+      "apply": "適用して再接続",
+      "applyNote": "上の設定は適用後に反映されます。",
+      "lastSynced": "最終同期: {time}",
+      "states": {
+        "disabled": "無効",
+        "disconnected": "未接続",
+        "connecting": "接続中",
+        "connected": "接続済み",
+        "syncing": "同期中",
+        "error": "エラー"
+      }
     }
   },
   "about": {

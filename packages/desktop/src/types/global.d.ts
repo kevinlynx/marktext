@@ -12,6 +12,12 @@ import type {
 } from '@shared/types/ipc'
 import type { MenuTemplate, MenuPopupPosition } from '@shared/types/menu'
 import type { SerializedStat } from '@shared/types/files'
+import type {
+  SyncLogEntry,
+  SyncStatus,
+  SyncVaultContext,
+  VaultSyncConfig
+} from '@shared/types/sync'
 
 declare global {
   const MARKTEXT_VERSION: string
@@ -191,8 +197,19 @@ declare global {
     nextTick: (fn: (...args: unknown[]) => void, ...args: unknown[]) => void
   }
 
+  interface SyncAPI {
+    getContext(): Promise<SyncVaultContext>
+    updateConfig(patch: Partial<VaultSyncConfig>, apiToken?: string): Promise<SyncVaultContext>
+    getLogs(): Promise<SyncLogEntry[]>
+    clearLogs(): Promise<void>
+    onStatus(handler: (status: SyncStatus) => void): () => void
+    onLog(handler: (entry: SyncLogEntry) => void): () => void
+    onContextChanged(handler: () => void): () => void
+  }
+
   interface Window {
     electron: ElectronAPI
+    sync: SyncAPI
     fileUtils: FileUtilsAPI
     path: PathAPI
     commandExists: CommandExistsAPI

@@ -11,6 +11,7 @@ import { showEditorContextMenu } from '../contextMenu/editor'
 import { switchLanguage } from '../spellchecker'
 import type { TabOptions } from '@shared/types/files'
 import { ProjectRoots, resolveExistingPath } from './projectRoots'
+import { getSyncManager } from '../sync/manager'
 import { randomUUID } from 'node:crypto'
 import type { PreparedSessionWindow } from '@shared/types/applicationState'
 
@@ -37,7 +38,13 @@ class EditorWindow extends BaseWindow {
     this.sessionStateId = this._preparedSession?.snapshot.id ?? randomUUID()
 
     this.projectRoots = new ProjectRoots({
-      publish: snapshot => this.browserWindow?.webContents.send('mt::project-roots-changed', snapshot),
+      publish: snapshot => {
+        // One sync vault per window: the primary root owns its `.marktext` config.
+        if (this.id != null) {
+          getSyncManager()?.bindWindow(this.id, snapshot.roots[0]?.pathname ?? null)
+        }
+        this.browserWindow?.webContents.send('mt::project-roots-changed', snapshot)
+      },
       watch: root => {
         const { key, watchToken } = root
         ipcMain.emit('watcher-watch-directory', this.browserWindow, root.pathname, {
@@ -201,6 +208,7 @@ class EditorWindow extends BaseWindow {
     })
 
     win.on('closed', () => {
+      if (this.id != null) getSyncManager()?.unbindWindow(this.id)
       this.lifecycle = WindowLifecycle.QUITTED
       this.emit('window-closed')
 

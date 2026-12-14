@@ -418,6 +418,7 @@
       "files": "檔案與儲存",
       "markdown": "Markdown",
       "images": "圖片與匯出",
+      "sync": "同步",
       "keybindings": "快捷鍵"
     },
     "general": {
@@ -770,6 +771,43 @@
       "checking": "偵測中…",
       "recheck": "重新偵測",
       "failed": "偵測失敗，請重新偵測。"
+    },
+    "sync": {
+      "title": "雲端同步",
+      "connection": "伺服器連線",
+      "noVault": "請先開啟一個目錄。同步設定依倉庫儲存在 .marktext/vault.json 中。",
+      "loadError": "無法載入倉庫設定：{error}",
+      "enable": "啟用雲端同步",
+      "enableNote": "每次連線後會比較所選資料夾中的 Markdown 檔案與伺服器內容。",
+      "serverUrl": "伺服器位址",
+      "apiToken": "API 權杖",
+      "apiTokenNote": "由 fast-note-sync-service 伺服器簽發，僅儲存在本機的 preferences.json 中。",
+      "clientType": "用戶端類型",
+      "clientTypeNote": "必須與伺服器主控台簽發權杖時選擇的用戶端類型一致，例如 MarkText。",
+      "vault": "儲存庫",
+      "vaultNote": "用於在伺服器上歸類這些筆記的儲存庫名稱。",
+      "folderNote": "目前開啟的目錄即同步倉庫，其設定檔不會參與同步：",
+      "excludeFolders": "排除的資料夾",
+      "excludeFoldersNote": "每行一個資料夾，相對於儲存庫根目錄，例如 drafts 或 private/cache。僅寫資料夾名稱時會在任何層級符合。",
+      "excludeExtensions": "排除的副檔名",
+      "excludeExtensionsNote": "每行一個副檔名，不含點號，例如 tmp 或 pdf。",
+      "status": "狀態",
+      "logs": "同步日誌",
+      "logsNote": "最近的同步活動，最新記錄在底部。日誌儲存在應用程式資料目錄的 sync-activity.log。",
+      "refresh": "重新整理",
+      "clear": "清除",
+      "logsEmpty": "尚無同步活動。",
+      "apply": "套用並重新連線",
+      "applyNote": "修改以上設定後，需要點擊套用才會生效。",
+      "lastSynced": "上次同步於 {time}",
+      "states": {
+        "disabled": "已停用",
+        "disconnected": "未連線",
+        "connecting": "正在連線",
+        "connected": "已連線",
+        "syncing": "正在同步",
+        "error": "錯誤"
+      }
     }
   },
   "about": {

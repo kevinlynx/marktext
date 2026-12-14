@@ -400,6 +400,10 @@ export const preferenceDefinitions: Record<string, PreferenceDefinition> = {
     "category": "images",
     "label": "preferences.image.uploader.scriptLocation",
     "fallback": "imageUploader"
+  },
+  "syncApiToken": {
+    "category": "sync",
+    "label": "preferences.sync.apiToken"
   }
 }
 
