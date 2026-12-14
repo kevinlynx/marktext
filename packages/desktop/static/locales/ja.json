@@ -807,6 +807,23 @@
         "connected": "接続済み",
         "syncing": "同期中",
         "error": "エラー"
+      },
+      "documentStates": {
+        "synced": "同期済み",
+        "syncing": "同期中",
+        "unsynced": "未同期",
+        "error": "エラー"
+      },
+      "documentReasons": {
+        "synced": "サーバーと同期済み",
+        "pending": "変更の同期を待機中",
+        "notSynced": "ローカルの変更は未同期です",
+        "dirty": "未保存の変更があります",
+        "untitled": "ドキュメントは同期フォルダーに保存されていません",
+        "outsideVault": "ファイルは同期フォルダーの外にあります",
+        "excluded": "ファイルは同期から除外されています",
+        "connectionError": "同期接続エラー",
+        "syncError": "ドキュメントの同期に失敗しました"
       }
     }
   },

@@ -28,6 +28,26 @@ export interface SyncStatus {
   lastError?: string
 }
 
+export type SyncDocumentState = 'synced' | 'syncing' | 'unsynced' | 'error'
+
+export type SyncDocumentReason =
+  | 'synced'
+  | 'pending'
+  | 'notSynced'
+  | 'dirty'
+  | 'untitled'
+  | 'outsideVault'
+  | 'excluded'
+  | 'connectionError'
+  | 'syncError'
+
+/** Per-document sync status derived from the daemon state file and vault status. */
+export interface SyncDocumentStatus {
+  state: SyncDocumentState
+  reason: SyncDocumentReason
+  lastError?: string
+}
+
 export type SyncLogLevel = 'info' | 'warn' | 'error'
 
 export interface SyncLogEntry {

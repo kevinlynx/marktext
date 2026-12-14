@@ -456,6 +456,23 @@
         "connected": "Connected",
         "syncing": "Syncing",
         "error": "Error"
+      },
+      "documentStates": {
+        "synced": "Synced",
+        "syncing": "Syncing",
+        "unsynced": "Not synced",
+        "error": "Error"
+      },
+      "documentReasons": {
+        "synced": "Up to date with the server",
+        "pending": "Changes are waiting to be synchronized",
+        "notSynced": "Local changes have not been synchronized",
+        "dirty": "Unsaved changes",
+        "untitled": "Document has not been saved to the vault",
+        "outsideVault": "File is outside the sync vault",
+        "excluded": "File is excluded from sync",
+        "connectionError": "Sync connection error",
+        "syncError": "Document failed to synchronize"
       }
     },
     "general": {

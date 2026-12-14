@@ -807,6 +807,23 @@
         "connected": "Verbonden",
         "syncing": "Synchroniseren",
         "error": "Fout"
+      },
+      "documentStates": {
+        "synced": "Gesynchroniseerd",
+        "syncing": "Synchroniseren",
+        "unsynced": "Niet gesynchroniseerd",
+        "error": "Fout"
+      },
+      "documentReasons": {
+        "synced": "Up-to-date met de server",
+        "pending": "Wijzigingen wachten op synchronisatie",
+        "notSynced": "Lokale wijzigingen zijn niet gesynchroniseerd",
+        "dirty": "Niet-opgeslagen wijzigingen",
+        "untitled": "Document is niet in de synchronisatiemap opgeslagen",
+        "outsideVault": "Bestand bevindt zich buiten de synchronisatiemap",
+        "excluded": "Bestand is uitgesloten van synchronisatie",
+        "connectionError": "Fout in synchronisatieverbinding",
+        "syncError": "Document synchroniseren mislukt"
       }
     }
   },

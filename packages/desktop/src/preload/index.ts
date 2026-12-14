@@ -276,6 +276,8 @@ const syncAPI = {
   getContext: () => invoke('mt::sync::context'),
   updateConfig: (patch: Partial<VaultSyncConfig>, apiToken?: string) =>
     invoke('mt::sync::update-config', patch, apiToken),
+  getDocumentStatus: (pathname: string, dirty: boolean) =>
+    invoke('mt::sync::document-status', pathname, dirty),
   getLogs: () => invoke('mt::sync::logs'),
   clearLogs: () => invoke('mt::sync::clear-logs'),
   onStatus: (handler: (status: unknown) => void) => {
@@ -292,6 +294,11 @@ const syncAPI = {
     const sub = () => handler()
     ipcRenderer.on('mt::sync::context-changed', sub)
     return () => ipcRenderer.removeListener('mt::sync::context-changed', sub)
+  },
+  onDocumentsChanged: (handler: () => void) => {
+    const sub = () => handler()
+    ipcRenderer.on('mt::sync::documents-changed', sub)
+    return () => ipcRenderer.removeListener('mt::sync::documents-changed', sub)
   }
 }
 

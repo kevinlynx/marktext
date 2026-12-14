@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import type { SyncLogLevel, VaultSyncConfig } from '@shared/types/sync'
 
@@ -67,24 +68,57 @@ export const buildSidecarConfigYaml = (input: SidecarConfigInput): string => {
 export interface SidecarStateSummary {
   lastSyncedAt?: number
   pending: number
+  revision: string
 }
+
+export interface SidecarDocumentState {
+  fileHashMap: Map<string, string>
+  pendingNotes: Set<string>
+  pendingFiles: Set<string>
+}
+
+export const emptyDocumentState = (): SidecarDocumentState => ({
+  fileHashMap: new Map(),
+  pendingNotes: new Set(),
+  pendingFiles: new Set()
+})
 
 const mapSize = (value: unknown): number =>
   value && typeof value === 'object' && !Array.isArray(value) ? Object.keys(value).length : 0
 
 const toMilliseconds = (value: number): number => (value < 1e12 ? value * 1000 : value)
 
+const asRecord = (value: unknown): Record<string, unknown> =>
+  value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {}
+
+const readState = (statePath: string): Record<string, unknown> | null => {
+  try {
+    const parsed: unknown = JSON.parse(fs.readFileSync(statePath, 'utf8'))
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null
+  } catch {
+    return null
+  }
+}
+
+const stateRevision = (state: Record<string, unknown>): string => {
+  const source = JSON.stringify([
+    state.file_hash_map,
+    state.pending_note_modifies,
+    state.pending_upload_hashes,
+    state.note_sync_time,
+    state.file_sync_time
+  ])
+  return createHash('sha1').update(source).digest('hex')
+}
+
 /** Reads the daemon's atomic state file; missing or damaged files are ignored. */
 export const readSidecarState = (statePath: string): SidecarStateSummary => {
-  let parsed: unknown
-  try {
-    const raw = fs.readFileSync(statePath, 'utf8')
-    parsed = JSON.parse(raw)
-  } catch {
-    return { pending: 0 }
-  }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { pending: 0 }
-  const state = parsed as Record<string, unknown>
+  const state = readState(statePath)
+  if (!state) return { pending: 0, revision: '' }
   const times = [
     state.note_sync_time,
     state.file_sync_time,
@@ -98,8 +132,26 @@ export const readSidecarState = (statePath: string): SidecarStateSummary => {
     mapSize(state.upload_checkpoints)
   return {
     pending,
+    revision: stateRevision(state),
     ...(times.length > 0 ? { lastSyncedAt: toMilliseconds(Math.max(...times)) } : {})
   }
+}
+
+export const readSidecarDocumentState = (statePath: string): SidecarDocumentState => {
+  const state = readState(statePath)
+  const documentState = emptyDocumentState()
+  if (!state) return documentState
+  for (const [rel, entry] of Object.entries(asRecord(state.file_hash_map))) {
+    const hash = asRecord(entry).hash
+    if (typeof hash === 'string' && hash) documentState.fileHashMap.set(rel, hash)
+  }
+  for (const rel of Object.keys(asRecord(state.pending_note_modifies))) {
+    documentState.pendingNotes.add(rel)
+  }
+  for (const rel of Object.keys(asRecord(state.pending_upload_hashes))) {
+    documentState.pendingFiles.add(rel)
+  }
+  return documentState
 }
 
 export type SidecarLogEvent =

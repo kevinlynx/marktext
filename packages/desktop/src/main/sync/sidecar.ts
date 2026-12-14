@@ -2,15 +2,26 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { spawn, type ChildProcess } from 'node:child_process'
 import writeFileAtomic from 'write-file-atomic'
-import type { SyncLogEntry, SyncStatus, VaultSyncConfig } from '@shared/types/sync'
+import type {
+  SyncDocumentStatus,
+  SyncLogEntry,
+  SyncStatus,
+  VaultSyncConfig
+} from '@shared/types/sync'
 import type { SidecarBinaryResolution } from './binary'
 import {
   buildSidecarConfigYaml,
   classifySidecarLogLine,
+  readSidecarDocumentState,
   readSidecarState,
   validateSidecarConfig,
   type SidecarLogEvent
 } from './sidecarConfig'
+import {
+  evaluateDocumentSyncStatus,
+  readDocumentHash,
+  resolveVaultRelativePath
+} from './documentStatus'
 
 export interface SidecarConfigSnapshot {
   config: VaultSyncConfig
@@ -24,6 +35,7 @@ export interface VaultSidecarOptions {
   resolveBinary: () => SidecarBinaryResolution
   onStatus: (status: SyncStatus) => void
   onLog: (entry: SyncLogEntry) => void
+  onStateChange?: () => void
 }
 
 type SidecarPhase =
@@ -128,6 +140,7 @@ export class VaultSidecar {
   private _lastError: string | undefined
   private _lastSyncedAt: number | undefined
   private _pending = 0
+  private _stateRevision = ''
   private _stdoutBuffer = ''
   private _stderrBuffer = ''
   private _logAppends = 0
@@ -186,6 +199,42 @@ export class VaultSidecar {
 
   getLogs(): SyncLogEntry[] {
     return this._logs.slice()
+  }
+
+  getDocumentStatus(pathname: string, dirty: boolean): SyncDocumentStatus {
+    const snapshot = this._options.readConfig()
+    const relativePath = pathname
+      ? resolveVaultRelativePath(this._options.vaultRoot, pathname)
+      : null
+    const diskHash = relativePath && !dirty ? readDocumentHash(pathname, relativePath) : null
+    return evaluateDocumentSyncStatus({
+      pathname,
+      relativePath,
+      dirty,
+      config: snapshot.config,
+      vaultStatus: this._status,
+      state: readSidecarDocumentState(this._statePath),
+      diskHash,
+      pathError: relativePath ? this._pathErrorFor(relativePath) : undefined
+    })
+  }
+
+  private _pathErrorFor(relativePath: string): string | undefined {
+    const quoted = [`"${relativePath}"`, `'${relativePath}'`]
+    for (let i = this._logs.length - 1; i >= 0; i -= 1) {
+      const entry = this._logs[i]
+      const mentionsPath = quoted.some((value) => entry.message.includes(value))
+      if (!mentionsPath) continue
+      if (/skip excluded|skip large|preserve diverged|still exists|skip local delete/.test(entry.message)) {
+        continue
+      }
+      const looksLikeFailure =
+        entry.level === 'error' ||
+        /:\s+\S/.test(entry.message) ||
+        /\b(?:error|failed)\b/i.test(entry.message)
+      if (looksLikeFailure) return entry.message
+    }
+    return undefined
   }
 
   clearLogs(): void {
@@ -517,6 +566,10 @@ export class VaultSidecar {
 
   private _pollState(): void {
     const summary = readSidecarState(this._statePath)
+    if (summary.revision !== this._stateRevision) {
+      this._stateRevision = summary.revision
+      this._options.onStateChange?.()
+    }
     let changed = false
     if (
       summary.lastSyncedAt !== undefined &&

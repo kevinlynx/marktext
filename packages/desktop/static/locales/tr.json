@@ -807,6 +807,23 @@
         "connected": "Bağlandı",
         "syncing": "Eşitleniyor",
         "error": "Hata"
+      },
+      "documentStates": {
+        "synced": "Eşitlendi",
+        "syncing": "Eşitleniyor",
+        "unsynced": "Eşitlenmedi",
+        "error": "Hata"
+      },
+      "documentReasons": {
+        "synced": "Sunucuyla güncel",
+        "pending": "Değişiklikler eşitlenmeyi bekliyor",
+        "notSynced": "Yerel değişiklikler eşitlenmedi",
+        "dirty": "Kaydedilmemiş değişiklikler",
+        "untitled": "Belge eşitleme klasörüne kaydedilmedi",
+        "outsideVault": "Dosya eşitleme klasörünün dışında",
+        "excluded": "Dosya eşitlemeden hariç tutuldu",
+        "connectionError": "Eşitleme bağlantısı hatası",
+        "syncError": "Belge eşitlenemedi"
       }
     }
   },

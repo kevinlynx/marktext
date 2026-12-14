@@ -680,9 +680,9 @@ class App {
       ipcMain.emit('app-open-directory-by-id', windowId, dirPath)
     })
 
-    ipcMain.on('mt::open-setting-window', (event) => {
+    ipcMain.on('mt::open-setting-window', (event, category?: string) => {
       const editor = this._windowManager.getEditorForWebContents(event.sender)
-      this._openSettingsWindow(undefined, editor?.id ?? null)
+      this._openSettingsWindow(category, editor?.id ?? null)
     })
 
     ipcMain.on('mt::make-screenshot', (e) => {

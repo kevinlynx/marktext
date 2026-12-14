@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   buildSidecarConfigYaml,
   classifySidecarLogLine,
+  readSidecarDocumentState,
   readSidecarState,
   validateSidecarConfig
 } from '../../../src/main/sync/sidecarConfig'
@@ -88,6 +89,7 @@ describe('sidecar state', () => {
     const summary = readSidecarState(statePath)
     expect(summary.lastSyncedAt).toBe(1_700_000_100_000)
     expect(summary.pending).toBe(4)
+    expect(summary.revision).not.toBe('')
   })
 
   it('keeps millisecond timestamps unchanged and ignores damaged files', () => {
@@ -96,7 +98,35 @@ describe('sidecar state', () => {
     expect(readSidecarState(statePath).lastSyncedAt).toBe(1_700_000_000_000)
 
     fs.writeFileSync(statePath, '{')
-    expect(readSidecarState(statePath)).toEqual({ pending: 0 })
+    expect(readSidecarState(statePath)).toEqual({ pending: 0, revision: '' })
+  })
+
+  it('extracts per-document hashes and pending work', () => {
+    const statePath = tempFile('state.json')
+    fs.writeFileSync(
+      statePath,
+      JSON.stringify({
+        file_hash_map: {
+          'note.md': { hash: '123', mtime: 1, size: 3 },
+          'skip.md': { hash: '', mtime: 1, size: 0 }
+        },
+        pending_note_modifies: { 'note.md': '456' },
+        pending_upload_hashes: { 'image.png': '789' }
+      })
+    )
+    const state = readSidecarDocumentState(statePath)
+    expect([...state.fileHashMap.entries()]).toEqual([['note.md', '123']])
+    expect([...state.pendingNotes]).toEqual(['note.md'])
+    expect([...state.pendingFiles]).toEqual(['image.png'])
+  })
+
+  it('changes the revision when the synced file map changes', () => {
+    const statePath = tempFile('state.json')
+    fs.writeFileSync(statePath, JSON.stringify({ file_hash_map: { 'a.md': { hash: '1' } } }))
+    const first = readSidecarState(statePath).revision
+    fs.writeFileSync(statePath, JSON.stringify({ file_hash_map: { 'a.md': { hash: '2' } } }))
+    const second = readSidecarState(statePath).revision
+    expect(first).not.toBe(second)
   })
 })
 

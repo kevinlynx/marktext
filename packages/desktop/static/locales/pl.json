@@ -807,6 +807,23 @@
         "connected": "Połączone",
         "syncing": "Synchronizacja",
         "error": "Błąd"
+      },
+      "documentStates": {
+        "synced": "Zsynchronizowano",
+        "syncing": "Synchronizowanie",
+        "unsynced": "Nie zsynchronizowano",
+        "error": "Błąd"
+      },
+      "documentReasons": {
+        "synced": "Aktualne względem serwera",
+        "pending": "Zmiany oczekują na synchronizację",
+        "notSynced": "Zmiany lokalne nie zostały zsynchronizowane",
+        "dirty": "Niezapisane zmiany",
+        "untitled": "Dokument nie został zapisany w folderze synchronizacji",
+        "outsideVault": "Plik znajduje się poza folderem synchronizacji",
+        "excluded": "Plik jest wykluczony z synchronizacji",
+        "connectionError": "Błąd połączenia synchronizacji",
+        "syncError": "Nie udało się zsynchronizować dokumentu"
       }
     }
   },

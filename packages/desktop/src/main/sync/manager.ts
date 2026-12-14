@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { app, BrowserWindow, ipcMain, type WebContents } from 'electron'
 import type Accessor from '../app/accessor'
 import type {
+  SyncDocumentStatus,
   SyncLogEntry,
   SyncStatus,
   SyncVaultContext,
@@ -11,6 +12,12 @@ import type {
 import { resolveSidecarBinary } from './binary'
 import { VaultSidecar } from './sidecar'
 import { mergeVaultSyncConfig, readVaultSyncConfig, writeVaultSyncConfig } from './vaultConfig'
+import { emptyDocumentState } from './sidecarConfig'
+import {
+  evaluateDocumentSyncStatus,
+  readDocumentHash,
+  resolveVaultRelativePath
+} from './documentStatus'
 
 const disabledStatus = (message = 'Sync is disabled'): SyncStatus => ({
   state: 'disabled',
@@ -40,6 +47,9 @@ export class SyncManager {
       'mt::sync::update-config',
       (event, patch: Partial<VaultSyncConfig>, apiToken?: string) =>
         this._updateConfigFor(event.sender, patch, apiToken)
+    )
+    ipcMain.handle('mt::sync::document-status', (event, pathname: string, dirty: boolean) =>
+      this._documentStatusFor(event.sender, pathname, dirty)
     )
     ipcMain.handle('mt::sync::logs', (event) => this._logsFor(event.sender))
     ipcMain.handle('mt::sync::clear-logs', (event) => this._clearLogsFor(event.sender))
@@ -107,7 +117,8 @@ export class SyncManager {
           resourcesPath: process.resourcesPath
         }),
       onStatus: (status) => this._broadcastForRoot(root, 'mt::sync::status', status),
-      onLog: (entry) => this._broadcastForRoot(root, 'mt::sync::log-entry', entry)
+      onLog: (entry) => this._broadcastForRoot(root, 'mt::sync::log-entry', entry),
+      onStateChange: () => this._broadcastForRoot(root, 'mt::sync::documents-changed', undefined)
     })
     this._instances.set(root, instance)
 
@@ -169,6 +180,31 @@ export class SyncManager {
     await instance.applyConfig()
     this._notifyRoot(root)
     return this._contextFor(sender)
+  }
+
+  private _documentStatusFor(
+    sender: WebContents,
+    pathname: string,
+    dirty: boolean
+  ): SyncDocumentStatus {
+    const root = this._rootFor(sender)
+    if (!root) return { state: 'unsynced', reason: 'outsideVault' }
+    const instance = this._instances.get(root)
+    if (instance) return instance.getDocumentStatus(pathname, dirty)
+    const { config } = readVaultSyncConfig(root)
+    const normalizedPath = typeof pathname === 'string' ? pathname : ''
+    const relativePath = normalizedPath ? resolveVaultRelativePath(root, normalizedPath) : null
+    const diskHash =
+      relativePath && !dirty ? readDocumentHash(normalizedPath, relativePath) : null
+    return evaluateDocumentSyncStatus({
+      pathname: normalizedPath,
+      relativePath,
+      dirty,
+      config,
+      vaultStatus: disabledStatus(),
+      state: emptyDocumentState(),
+      diskHash
+    })
   }
 
   private _logsFor(sender: WebContents): SyncLogEntry[] {

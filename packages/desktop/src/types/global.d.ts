@@ -13,6 +13,7 @@ import type {
 import type { MenuTemplate, MenuPopupPosition } from '@shared/types/menu'
 import type { SerializedStat } from '@shared/types/files'
 import type {
+  SyncDocumentStatus,
   SyncLogEntry,
   SyncStatus,
   SyncVaultContext,
@@ -200,11 +201,13 @@ declare global {
   interface SyncAPI {
     getContext(): Promise<SyncVaultContext>
     updateConfig(patch: Partial<VaultSyncConfig>, apiToken?: string): Promise<SyncVaultContext>
+    getDocumentStatus(pathname: string, dirty: boolean): Promise<SyncDocumentStatus>
     getLogs(): Promise<SyncLogEntry[]>
     clearLogs(): Promise<void>
     onStatus(handler: (status: SyncStatus) => void): () => void
     onLog(handler: (entry: SyncLogEntry) => void): () => void
     onContextChanged(handler: () => void): () => void
+    onDocumentsChanged(handler: () => void): () => void
   }
 
   interface Window {

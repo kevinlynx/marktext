@@ -807,6 +807,23 @@
         "connected": "Connecté",
         "syncing": "Synchronisation",
         "error": "Erreur"
+      },
+      "documentStates": {
+        "synced": "Synchronisé",
+        "syncing": "Synchronisation",
+        "unsynced": "Non synchronisé",
+        "error": "Erreur"
+      },
+      "documentReasons": {
+        "synced": "À jour avec le serveur",
+        "pending": "Modifications en attente de synchronisation",
+        "notSynced": "Les modifications locales n'ont pas été synchronisées",
+        "dirty": "Modifications non enregistrées",
+        "untitled": "Le document n'est pas enregistré dans le dossier de synchronisation",
+        "outsideVault": "Le fichier est en dehors du dossier de synchronisation",
+        "excluded": "Le fichier est exclu de la synchronisation",
+        "connectionError": "Erreur de connexion à la synchronisation",
+        "syncError": "Échec de la synchronisation du document"
       }
     }
   },

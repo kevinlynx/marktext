@@ -8,7 +8,13 @@ import type { IKeyboardLayoutInfo, IKeyboardMapping } from 'native-keymap'
 import type { TabOptions, SidebarOpenOptions, PageOptions, ExportType, SerializedStat, LineEnding, FileChangeDetail, PandocExportPayload } from './files'
 import type { MenuTemplate, MenuPopupPosition } from './menu'
 import type { PandocCommandInfo } from './pandoc'
-import type { SyncLogEntry, SyncStatus, SyncVaultContext, VaultSyncConfig } from './sync'
+import type {
+  SyncDocumentStatus,
+  SyncLogEntry,
+  SyncStatus,
+  SyncVaultContext,
+  VaultSyncConfig
+} from './sync'
 
 export interface SaveDialogRequest {
   title?: string
@@ -103,6 +109,10 @@ export interface IpcInvokeChannels extends StateIpcInvokeChannels {
     args: [patch: Partial<VaultSyncConfig>, apiToken?: string]
     ret: SyncVaultContext
   }
+  'mt::sync::document-status': {
+    args: [pathname: string, dirty: boolean]
+    ret: SyncDocumentStatus
+  }
   'mt::sync::logs': { args: []; ret: SyncLogEntry[] }
   'mt::sync::clear-logs': { args: []; ret: void }
   'mt::win::is-fullscreen': { args: []; ret: boolean }
@@ -155,7 +165,7 @@ export interface IpcSendChannels {
   'mt::open-file-by-window-id': [windowId: number, filePath: string, options?: unknown]
   'mt::open-directory-by-window-id': [windowId: number, dirPath: string]
   'mt::open-keybindings-config': []
-  'mt::open-setting-window': []
+  'mt::open-setting-window': [category?: string]
   'mt::rename': [
     payload: { id: string; pathname: string; newPathname: string; currentFile?: unknown }
   ]
@@ -262,6 +272,7 @@ export interface IpcMainEventChannels extends StateIpcMainEvents {
   'mt::sync::status': [status: SyncStatus]
   'mt::sync::log-entry': [entry: SyncLogEntry]
   'mt::sync::context-changed': []
+  'mt::sync::documents-changed': []
   'mt::spelling-replace-misspelling': [payload: unknown]
   'mt::spelling-show-switch-language': []
   'mt::switch-tab-by-file_path': [filePath: string, options?: TabOptions]

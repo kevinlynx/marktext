@@ -29,6 +29,13 @@
         :text-direction="textDirection"
         :platform="platform"
       />
+      <sync-status-bar
+        v-if="init"
+        :document-open="hasCurrentFile"
+        :file-pathname="pathname"
+        :file-name="filename"
+        :saved="isSaved !== false"
+      />
       <command-palette />
       <about-dialog />
       <export-setting-dialog />
@@ -52,6 +59,7 @@ import CommandPalette from '@/components/commandPalette/index.vue'
 import ExportSettingDialog from '@/components/exportSettings/index.vue'
 import Rename from '@/components/rename/index.vue'
 import ImportModal from '@/components/import/index.vue'
+import SyncStatusBar from '@/components/syncStatusBar/index.vue'
 import bus from '@/bus'
 import { DEFAULT_STYLE } from '@/config'
 import { useLayoutStore } from '@/store/layout'

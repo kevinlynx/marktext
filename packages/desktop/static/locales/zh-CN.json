@@ -807,6 +807,23 @@
         "connected": "已连接",
         "syncing": "正在同步",
         "error": "错误"
+      },
+      "documentStates": {
+        "synced": "已同步",
+        "syncing": "同步中",
+        "unsynced": "未同步",
+        "error": "错误"
+      },
+      "documentReasons": {
+        "synced": "已与服务器同步",
+        "pending": "更改正在等待同步",
+        "notSynced": "本地更改尚未同步",
+        "dirty": "有未保存的更改",
+        "untitled": "文档尚未保存到同步目录",
+        "outsideVault": "文件不在同步目录中",
+        "excluded": "文件已被排除在同步之外",
+        "connectionError": "同步连接出错",
+        "syncError": "文档同步失败"
       }
     }
   },
