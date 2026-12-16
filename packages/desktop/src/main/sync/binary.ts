@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-export const SIDECAR_BINARY_NAME = 'go-fast-note-sync'
+export const SIDECAR_BINARY_NAME = 'go-fast-fuzzy'
 
 export interface SidecarBinaryResolution {
   path?: string
@@ -53,7 +53,7 @@ export const resolveSidecarBinary = (lookup: SidecarBinaryLookup): SidecarBinary
   }
 
   const candidates = lookup.isPackaged
-    ? [path.join(lookup.resourcesPath, 'sync', name)]
+    ? [path.join(lookup.resourcesPath, 'runtime', name)]
     : [
       path.join(lookup.appPath, 'resources', 'sync', name),
       path.join(lookup.appPath, 'resources', 'sync-current', name)
@@ -64,6 +64,6 @@ export const resolveSidecarBinary = (lookup: SidecarBinaryLookup): SidecarBinary
   if (usable) return { path: usable }
   if (existing) return { error: `Sync engine is not executable: ${existing}` }
   return {
-    error: `Sync engine binary not found (${name}). Reinstall MarkText or set MARKTEXT_SYNC_BINARY.`
+    error: `Sync engine binary not found (${name}). Reinstall MarkFuzzy or set MARKTEXT_SYNC_BINARY.`
   }
 }

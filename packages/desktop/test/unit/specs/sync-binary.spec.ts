@@ -50,7 +50,7 @@ describe('sidecar binary resolution', () => {
 
   it('resolves the packaged resource path', () => {
     const resourcesPath = tempDir()
-    const binary = executable(path.join(resourcesPath, 'sync', 'go-fast-note-sync'))
+    const binary = executable(path.join(resourcesPath, 'runtime', 'go-fast-fuzzy'))
     expect(resolveSidecarBinary(lookup({ isPackaged: true, resourcesPath }))).toEqual({
       path: binary
     })
@@ -58,14 +58,14 @@ describe('sidecar binary resolution', () => {
 
   it('resolves the development staging path written by fetch:sync', () => {
     const appPath = tempDir()
-    const binary = executable(path.join(appPath, 'resources', 'sync-current', 'go-fast-note-sync'))
+    const binary = executable(path.join(appPath, 'resources', 'sync-current', 'go-fast-fuzzy'))
     expect(resolveSidecarBinary(lookup({ appPath }))).toEqual({ path: binary })
   })
 
   it('prefers a manually placed development binary over the staging path', () => {
     const appPath = tempDir()
-    executable(path.join(appPath, 'resources', 'sync-current', 'go-fast-note-sync'))
-    const manual = executable(path.join(appPath, 'resources', 'sync', 'go-fast-note-sync'))
+    executable(path.join(appPath, 'resources', 'sync-current', 'go-fast-fuzzy'))
+    const manual = executable(path.join(appPath, 'resources', 'sync', 'go-fast-fuzzy'))
     expect(resolveSidecarBinary(lookup({ appPath }))).toEqual({ path: manual })
   })
 

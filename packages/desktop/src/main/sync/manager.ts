@@ -26,7 +26,7 @@ const disabledStatus = (message = 'Sync is disabled'): SyncStatus => ({
 
 const vaultDataDir = (userDataPath: string, root: string): string => {
   const key = createHash('sha1').update(root).digest('hex').slice(0, 16)
-  return path.join(userDataPath, 'sync', key)
+  return path.join(userDataPath, 'data', key)
 }
 
 /**

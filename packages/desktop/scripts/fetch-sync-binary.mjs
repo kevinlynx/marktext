@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 const VERSION = '1.1.4'
 const RELEASE_URL = `https://github.com/erichll/go-fast-note-sync/releases/download/v${VERSION}`
 const ASSET_NAME = 'go-fast-note-sync'
+const STAGED_BINARY_NAME = 'go-fast-fuzzy'
 const BINARY_CACHE = fileURLToPath(new URL('../resources/sync', import.meta.url))
 const STAGING_DIR = path.join(path.dirname(BINARY_CACHE), 'sync-current')
 
@@ -193,6 +194,11 @@ const stage = (targetId) => {
     recursive: true,
     filter: (source) => !path.basename(source).startsWith('.')
   })
+  const extension = targetId.startsWith('win32') ? '.exe' : ''
+  fs.renameSync(
+    path.join(STAGING_DIR, `${ASSET_NAME}${extension}`),
+    path.join(STAGING_DIR, `${STAGED_BINARY_NAME}${extension}`)
+  )
 }
 
 const { targets, stage: stageTarget } = parseTargets()

@@ -101,8 +101,8 @@ const setupExceptionHandler = (): void => {
   })
 
   crashReporter.start({
-    companyName: 'MarkText',
-    productName: 'MarkText',
+    companyName: 'MarkFuzzy',
+    productName: 'MarkFuzzy',
     submitURL: 'http://0.0.0.0/',
     uploadToServer: false,
     compress: true
